@@ -294,7 +294,7 @@ const viewTemplates = {
             <option>Rectangle</option><option>Inverted triangle</option>
           </select>
           <div class="form-grid">
-            <div><label for="bustCm">Bust / chest (cm)</label><input id="bustCm" type="number" min="40" max="180" required /></div>
+            <div><label for="bustCm">Bust / chest (cm)</label><input id="bustCm," type="number" min="40" max="180" required /></div>
             <div><label for="waistCm">Waist (cm)</label><input id="waistCm" type="number" min="40" max="180" required /></div>
             <div class="wide"><label for="hipCm">Hips (cm)</label><input id="hipCm" type="number" min="40" max="180" required /></div>
           </div>
