@@ -1,116 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YES NA YES FOR YOU| Clothing Store MIS</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a120d">
+  <title>DBTK — Clothing Store MIS</title>
+  <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main id="authScreen" class="auth-screen">
-    <section class="auth-art">
-      <a class="brand" href="#">YES NA YES FOR YOU</a>
-      <div>
-        <span class="eyebrow">Clothing Store MIS</span>
-        <h1>Your style.<br />Your story.</h1>
-        <p>Manage your store, suppliers, payments, and customer experience in one place.</p>
+  <div id="loginView" class="login-view">
+    <div class="login-overlay"></div>
+    <main class="login-card">
+      <div class="brand-lockup">
+        <div class="dbtk-logo">DBTK</div>
+        <div class="brand-name">DON'T BLAME THE KIDS</div>
+        <p class="mantra">DREAM BIG, START SMALL.</p>
       </div>
-      <p class="art-footer">A smarter way to run your fashion business.</p>
-    </section>
 
-    <section class="auth-panel">
-      <form class="auth-card" id="loginForm">
-        <span class="eyebrow">Welcome back</span>
-        <h2>Sign in to your store</h2>
-        <p class="muted">Enter your details to open your management dashboard.</p>
-
-        <label for="loginEmail">Email address</label>
-        <input id="loginEmail" type="email" placeholder="you@yesnayesforyou.com" required />
+      <form id="loginForm" novalidate>
+        <h1>Welcome Back</h1>
+        <label for="loginIdentity">Username or Email</label>
+        <input id="loginIdentity" name="identity" autocomplete="username" required>
 
         <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" placeholder="Enter your password" required />
-
-        <p class="form-message" id="loginMessage" role="alert"></p>
-
-        <div class="button-row">
-          <button class="button primary" type="submit">Sign In</button>
-          <button class="button secondary" type="submit">Log In</button>
+        <div class="password-wrap">
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="password-toggle" data-password="loginPassword">SHOW</button>
         </div>
 
-        <p class="auth-switch">
-          Don’t have an account?
-          <button class="text-button" type="button" data-auth="register">Register</button>
-        </p>
-        <p class="demo-note">Demo only: any valid email and non-empty password will work.</p>
-      </form>
+        <label for="loginRole">Account Role</label>
+        <select id="loginRole">
+          <option value="Administrator">Administrator</option>
+          <option value="Staff">Staff</option>
+          <option value="Customer">Customer</option>
+        </select>
 
-      <form class="auth-card hidden" id="registerForm">
-        <span class="eyebrow">New account</span>
-        <h2>Register your store</h2>
-        <p class="muted">Create a profile to access the clothing store MIS.</p>
-
-        <label for="registerName">Full name</label>
-        <input id="registerName" type="text" placeholder="Your name" required />
-
-        <label for="registerEmail">Email address</label>
-        <input id="registerEmail" type="email" placeholder="you@yesnayesforyou.com" required />
-
-        <label for="registerPassword">Password</label>
-        <input id="registerPassword" type="password" minlength="6" placeholder="At least 6 characters" required />
-
-        <p class="form-message" id="registerMessage" role="alert"></p>
-        <button class="button primary full-width" type="submit">Create Account</button>
-
-        <p class="auth-switch">
-          Already have an account?
-          <button class="text-button" type="button" data-auth="login">Log in</button>
-        </p>
-      </form>
-    </section>
-  </main>
-
-  <div id="dashboard" class="app hidden">
-    <aside class="sidebar">
-      <a class="brand sidebar-brand" href="#" data-view="Overview">YES NA YES FOR YOU</a>
-      <p class="sidebar-label">STORE MANAGEMENT</p>
-
-      <nav class="nav" aria-label="Dashboard navigation">
-        <button class="nav-link active" type="button" data-view="Overview">⌂ &nbsp; Overview</button>
-        <button class="nav-link" type="button" data-view="Inventory">▦ &nbsp; Inventory</button>
-        <button class="nav-link" type="button" data-view="Sales">↗ &nbsp; Sales</button>
-        <button class="nav-link" type="button" data-view="Orders">▤ &nbsp; Orders</button>
-        <button class="nav-link" type="button" data-view="Customers">♙ &nbsp; Customers</button>
-        <button class="nav-link" type="button" data-view="Suppliers">▣ &nbsp; Suppliers</button>
-        <button class="nav-link" type="button" data-view="GCash Payments">₱ &nbsp; GCash Payments</button>
-        <button class="nav-link" type="button" data-view="AI Size Guide">✦ &nbsp; AI Size Guide</button>
-        <button class="nav-link" type="button" data-view="Reports">▥ &nbsp; Reports</button>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="user-row">
-          <div class="avatar" id="userAvatar">A</div>
-          <div class="user-details">
-            <strong id="userName">Store Admin</strong>
-            <span>Administrator</span>
-          </div>
+        <p id="loginError" class="form-error" role="alert"></p>
+        <button class="primary-btn full" type="submit">LOGIN</button>
+        <div class="auth-links">
+          <button type="button" class="text-btn" id="forgotPasswordBtn">Forgot Password?</button>
+          <button type="button" class="text-btn" id="showRegisterBtn">Register</button>
         </div>
-        <button class="signout-button" id="signOutButton" type="button">↪ &nbsp; Sign Out</button>
+      </form>
+
+      <form id="registerForm" class="hidden" novalidate>
+        <h1>Create Account</h1>
+        <div class="form-grid">
+          <div><label for="regName">Full Name</label><input id="regName" required></div>
+          <div><label for="regUsername">Username</label><input id="regUsername" required></div>
+          <div class="wide"><label for="regEmail">Email Address</label><input id="regEmail" type="email" required></div>
+          <div><label for="regPassword">Password</label><input id="regPassword" type="password" minlength="6" required></div>
+          <div><label for="regConfirmPassword">Confirm Password</label><input id="regConfirmPassword" type="password" minlength="6" required></div>
+          <div><label for="regContact">Contact Number</label><input id="regContact" required></div>
+          <div><label for="regAddress">Complete Address</label><input id="regAddress" required></div>
+        </div>
+        <p id="registerError" class="form-error" role="alert"></p>
+        <button class="primary-btn full" type="submit">CREATE ACCOUNT</button>
+        <button type="button" class="text-btn centered" id="showLoginBtn">Return to Login</button>
+      </form>
+
+      <p class="security-note">Prototype authentication using localStorage. Not for production use.</p>
+    </main>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><span>DBTK</span><small>DON'T BLAME THE KIDS</small></div>
+      <nav id="sidebarNav"></nav>
+      <div class="sidebar-user">
+        <div id="userInitial" class="user-initial">A</div>
+        <div><strong id="currentUserName"></strong><small id="currentUserRole"></small></div>
+        <button id="logoutBtn" type="button" title="Logout">↪</button>
       </div>
     </aside>
 
-    <main class="main">
+    <main class="main-content">
       <header class="topbar">
-        <div>
-          <h1 id="pageTitle">Overview</h1>
-          <p>Clothing Store Management Information System</p>
-        </div>
-        <div class="date-pill" id="todayDate"></div>
+        <button id="menuBtn" class="menu-btn" type="button">☰</button>
+        <div><p id="breadcrumb">DBTK MIS</p><h1 id="pageTitle">Dashboard</h1></div>
+        <button id="topCartBtn" class="cart-btn hidden" type="button">Cart <span id="cartCount">0</span></button>
       </header>
-
-      <div id="viewContent"></div>
-      <div id="toast" class="toast hidden" role="status"></div>
+      <section id="pageContent"></section>
     </main>
   </div>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status"></div>
 </body>
 </html>
